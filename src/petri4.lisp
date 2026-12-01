@@ -1004,8 +1004,8 @@
 (define-command-table command-table
                       :menu (("New Transition" :command (com-new-transition-no-arguments))
                              ("New Place" :command (com-new-place-no-arguments))
-                             ("Link Place with Transtion" :command (com-link-place-with-transition))
-                             ("Link Transtion with Place" :command (com-link-transition-with-place))
+                             ("Link Place with Transition" :command (com-link-place-with-transition))
+                             ("Link Transition with Place" :command (com-link-transition-with-place))
 	                     ("divide1" :divider nil)
                              ("Delete Object" :command (com-delete-object))
                              ("divide2" :divider nil)
@@ -1014,7 +1014,7 @@
                              ("Decrease Capacity" :command (com-decrease-capacity))
                              ("divide3" :divider nil)
                              ("Add Token" :command (com-add-token))
-                             ("Remove Toke" :command (com-remove-token))
+                             ("Remove Token" :command (com-remove-token))
                              ("divide4" :divider nil)
                              ("Activate Transition" :command (com-activate-transition))))
            
