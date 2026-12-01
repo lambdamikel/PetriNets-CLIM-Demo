@@ -417,7 +417,9 @@
       :min-height '(1 :line)))   
 
    (command :interactor
-            :text-style +font+)
+            :text-style +font+
+            #+genera :height #+genera 160
+            #+genera :max-height #+genera 160)
    
    (display :application
             :display-function #'draw
@@ -427,6 +429,8 @@
    (scaling-factor :application
                    :text-style +font+
                    :scroll-bars nil
+                   #+genera :height #+genera 20
+                   #+genera :max-height #+genera 20
                    :incremental-redisplay t
                    :display-function 
                    #'(lambda (frame stream)
@@ -443,6 +447,8 @@
                       :id 'slider
                       :min-value 0.1 :max-value 10
                       :number-of-tick-marks 10
+                      #+genera :height #+genera 24
+                      #+genera :max-height #+genera 24
                       :value-changed-callback
                       #'(lambda (slider val)
                           (declare (ignore slider))
@@ -454,6 +460,9 @@
     (make-pane 'push-button
                :label "Quit!"
                :text-style +font+
+               #+genera :max-width #+genera +fill+
+               #+genera :height #+genera 44
+               #+genera :max-height #+genera 44
                :activate-callback #'(lambda (button)
                                       (declare (ignore button))
                                       (with-application-frame (frame)
@@ -462,6 +471,9 @@
     (make-pane 'push-button
                :label "Refresh!"
                :text-style +font+
+               #+genera :max-width #+genera +fill+
+               #+genera :height #+genera 44
+               #+genera :max-height #+genera 44
                :activate-callback #'(lambda (button)
                                       (declare (ignore button))
                                       (with-application-frame (frame)
@@ -471,6 +483,9 @@
     (make-pane 'push-button
                :label "Step!"
                :text-style +font+
+               #+genera :max-width #+genera +fill+
+               #+genera :height #+genera 44
+               #+genera :max-height #+genera 44
                :activate-callback #'(lambda (button)
                                       (declare (ignore button))
                                       (with-application-frame (frame)
@@ -494,22 +509,20 @@
       (1/4 command)
       pointer-documentation-pane)
 
+    ;; Genera's CLIM 2.0 shares space by the panes' :max-height, not by
+    ;; fractions; its own mouse documentation line replaces the pane.
     #+genera
     (vertically ()
-      (3/4
-       (vertically ()
-         (4/5 display)
-         (1/5
-          (horizontally ()
-            (1/7 quit-button)
-            (1/7 refresh-button)
-            (1/7 step-button)
-            (4/7
-             (vertically ()
-               (1/2 slider)
-               (1/2 scaling-factor)))))))
-      (1/4 command)
-      pointer-documentation-pane)
+      display
+      (horizontally ()
+        (1/7 quit-button)
+        (1/7 refresh-button)
+        (1/7 step-button)
+        (4/7
+         (vertically ()
+           slider
+           scaling-factor)))
+      command)
 
     #-(or :mswindows :genera)
     (vertically ()
@@ -1036,16 +1049,16 @@
                              ("New Place" :command (com-new-place-no-arguments))
                              ("Link Place with Transtion" :command (com-link-place-with-transition))
                              ("Link Transtion with Place" :command (com-link-transition-with-place))
-	                     ("divide1" :divider nil)
+	                     #-genera ("divide1" :divider nil) #+genera (" " :divider nil)
                              ("Delete Object" :command (com-delete-object))
-                             ("divide2" :divider nil)
+                             #-genera ("divide2" :divider nil) #+genera ("  " :divider nil)
                              ("Add Capacity Label" :command (com-add-capacity-label))
                              ("Increase Capacity" :command (com-increase-capacity))
                              ("Decrease Capacity" :command (com-decrease-capacity))
-                             ("divide3" :divider nil)
+                             #-genera ("divide3" :divider nil) #+genera ("   " :divider nil)
                              ("Add Token" :command (com-add-token))
                              ("Remove Toke" :command (com-remove-token))
-                             ("divide4" :divider nil)
+                             #-genera ("divide4" :divider nil) #+genera ("    " :divider nil)
                              ("Activate Transition" :command (com-activate-transition))))
            
 ;;;
